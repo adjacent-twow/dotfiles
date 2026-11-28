@@ -19,21 +19,14 @@ setopt AUTO_CD
 export EDITOR=micro
 
 # fzf
-export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+export FZF_CTRL_T_COMMAND="fd --hidden --exclude .git --exclude node_modules --exclude .cache --max-depth 6"
 export FZF_CTRL_T_OPTS="
-  --preview '
-    if file --mime-type -b {} | grep -q "^text/"; then
-      bat --color=always --style=numbers --line-range=:100 {}
-    else
-      file {}
-    fi
-  '
+  --preview 'if [ -d {} ]; then eza --tree --level=2 --color=always {}; elif file --mime-type -b {} | grep -q ^text/; then bat --color=always --style=numbers --line-range=:100 {}; else file {}; fi'
   --preview-window=right:50%
 "
-export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 {}' --preview-window=right:50%"
+export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 export PATH="$HOME/.local/bin:$PATH"
 source <(fzf --zsh)
-
 # history
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=10000
@@ -76,8 +69,6 @@ alias ..="cd .."
 alias grep="grep --color=auto"
 
 alias ls="eza --icons --group-directories-first"
-alias ll="eza -lh --icons --group-directories-first"
-alias la="eza -lah --icons --group-directories-first"
 
 alias reload="source ~/.zshrc"
 
