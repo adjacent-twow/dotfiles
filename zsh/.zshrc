@@ -62,14 +62,11 @@ alias polyconf="micro ~/.config/polybar/config.ini"
 alias aconf="micro ~/.config/alacritty/alacritty.toml"
 alias ocfg="micro ~/.config/openmw/openmw.cfg"
 alias oset="micro ~/.config/openmw/settings.cfg"
-
 alias metro="klick -s 1 -i -P"
 alias uz="unzip"
 alias ..="cd .."
 alias grep="grep --color=auto"
-
 alias ls="eza --icons --group-directories-first"
-
 alias reload="source ~/.zshrc"
 
 # plugins 

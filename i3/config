@@ -8,6 +8,8 @@ exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
 exec --no-startup-id systemctl --user start graphical-session.target
 
+exec_always --no-startup-id xwallpaper --zoom /home/twow/Pictures/fleshwater.jpg
+
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +1% && $refresh_i3status
@@ -66,8 +68,8 @@ bindsym $mod+d exec --no-startup-id "rofi -show drun"
 
 # borders
 default_border none
-#default_floating_border pixel 2
-gaps inner 10
+default_floating_border pixel 2
+gaps inner 5
 
 # colors                border   background text   	indicator child_border
 #client.focused          #9a9a9a  #9a9a9a   #000000  #9a9a9a   #9a9a9a

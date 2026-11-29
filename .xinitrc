@@ -1,5 +1,4 @@
 redshift &
-xwallpaper --zoom ~/Pictures/rey.jpg &
 picom &
 dunst &
 xset s off -dpms
