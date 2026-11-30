@@ -1,0 +1,103 @@
+# General
+backend = "glx";
+vsync = true;
+use-damage = true;
+detect-transient = true;
+detect-client-leader = true;
+detect-client-opacity = true;
+detect-rounded-corners = true;
+unredir-if-possible = true;
+
+fading = true;
+fade-in-step = 0.025;
+fade-out-step = 0.025;
+fade-delta = 10;
+no-fading-openclose = true;
+
+animations = (
+  {
+    triggers = [ "open", "show" ];
+    opacity = {
+      curve = "cubic-bezier(0.4, 0, 0.2, 1)";
+      duration = 0.5;
+      start = 0;
+      end = "window-raw-opacity";
+    };
+    blur-opacity = "opacity";
+    shadow-opacity = "opacity";
+  },
+  {
+    triggers = [ "close", "hide" ];
+    opacity = {
+      curve = "cubic-bezier(0.4, 0, 0.2, 1)";
+      duration = 0.4;
+      start = "window-raw-opacity-before";
+      end = 0;
+    };
+    blur-opacity = "opacity";
+    shadow-opacity = "opacity";
+  },
+  {
+    triggers = [ "increase-opacity", "decrease-opacity" ];
+    opacity = {
+      curve = "cubic-bezier(0.25, 0.1, 0.25, 1)";
+      duration = 0.35;
+      start = "window-raw-opacity-before";
+      end = "window-raw-opacity";
+    };
+  }
+);
+
+# Shadows
+shadow = false;
+
+# Blur
+blur-method = "dual_kawase";
+blur-strength = 3;
+
+rules = (
+    {
+        match = "window_type = 'popup_menu'";
+        blur-background = false;
+        shadow = false;
+    },
+    {
+        match = "window_type = 'dropdown_menu'";
+        blur-background = false;
+        shadow = false;
+    },
+    {
+        match = "window_type = 'tooltip'";
+        blur-background = false;
+        shadow = false;
+    }
+);
+
+blur-background-exclude = [
+  "class_g = 'firefox'",
+  "class_g = 'Telegram'",
+  "class_g = 'slop'",
+  "class_g = 'maim'",
+  "window_type = 'dock'",
+  "window_type = 'desktop'"
+];
+
+# Opacity
+#active-opacity = 1;
+#inactive-opacity = 0.95;
+#inactive-opacity-override = false;
+
+#opacity-rule = [
+  "100:class_g = 'Alacritty' && focused",
+  "90:class_g = 'Alacritty' && !focused"
+];
+
+# Rounded corners
+corner-radius = 8;
+#rounded-corners-exclude = [
+  "window_type = 'dock'",
+  "window_type = 'desktop'",
+  "class_g = 'i3bar'",
+  "class_g = 'Polybar'"
+];
+
